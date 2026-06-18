@@ -13,7 +13,7 @@
 CREATE TABLE IF NOT EXISTS public.products (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
-    category TEXT NOT NULL CHECK (category IN ('bedspread', 'curtain', 'all', 'pillows', 'blankets')),
+    category TEXT NOT NULL CHECK (category IN ('bedspread', 'curtain', 'all', 'pillows', 'blankets', 'others')),
     subcategory TEXT,
     price DECIMAL(10, 2),
     image_url TEXT,

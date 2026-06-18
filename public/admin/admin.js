@@ -1315,7 +1315,19 @@
                 e.preventDefault();
 
                 const name = document.getElementById('prodName').value.trim();
-                const category = document.getElementById('prodCategory').value.trim();
+                const rawCategory = document.getElementById('prodCategory').value.trim();
+                // Normalize category locally before sending to server
+                function normalizeCategoryForServer(input) {
+                    if (!input) return '';
+                    const v = String(input).trim().toLowerCase();
+                    if (v === 'towel' || v === 'towels' || v === 'other' || v === 'others') return 'others';
+                    if (v === 'pillow') return 'pillows';
+                    if (v === 'blanket') return 'blankets';
+                    if (v === 'bedspreads') return 'bedspread';
+                    if (v === 'curtains') return 'curtain';
+                    return v;
+                }
+                const category = normalizeCategoryForServer(rawCategory);
                 let subcategory = document.getElementById('prodSubcategory') ? document.getElementById('prodSubcategory').value.trim() : '';
                 subcategory = normalizeSubcategoryForCategory(category, subcategory);
                 const price = document.getElementById('prodPrice').value;

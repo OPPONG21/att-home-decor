@@ -359,13 +359,13 @@
 
           const heading = document.createElement('h3');
           heading.className = 'curtain-group-heading';
-          heading.textContent = groupProducts[0].subcategory || 'Other';
+          heading.textContent = groupProducts[0].subcategory || 'Others';
           wrapper.appendChild(heading);
 
           const groupDiv = document.createElement('div');
           groupDiv.className = 'products curtain-group';
           groupDiv.setAttribute('role', 'list');
-          groupDiv.setAttribute('aria-label', `${groupProducts[0].subcategory || 'Other'} products`);
+          groupDiv.setAttribute('aria-label', `${groupProducts[0].subcategory || 'Others'} products`);
           groupProducts.forEach((product, idx) => {
             const card = renderProductCard(product, idx);
             groupDiv.appendChild(card);
@@ -374,7 +374,7 @@
           container.appendChild(wrapper);
         });
 
-        // Render any products without a subcategory under "Other"
+        // Render any products without a subcategory under "Others"
         const uncategorized = filtered.filter(p => !p.subcategory);
         if (uncategorized.length > 0) {
           const wrapper = document.createElement('div');
@@ -383,13 +383,13 @@
 
           const heading = document.createElement('h3');
           heading.className = 'curtain-group-heading';
-          heading.textContent = 'Other';
+          heading.textContent = 'Others';
           wrapper.appendChild(heading);
 
           const groupDiv = document.createElement('div');
           groupDiv.className = 'products curtain-group';
           groupDiv.setAttribute('role', 'list');
-          groupDiv.setAttribute('aria-label', 'Other products');
+          groupDiv.setAttribute('aria-label', 'Others products');
           uncategorized.forEach((product, idx) => groupDiv.appendChild(renderProductCard(product, idx)));
           wrapper.appendChild(groupDiv);
           container.appendChild(wrapper);

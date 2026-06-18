@@ -19,7 +19,7 @@ router.get('/stats', requireAdmin, async (req, res) => {
     };
 
     data.forEach(p => {
-      const cat = p.category || 'other';
+      const cat = p.category || 'others';
       stats.categories[cat] = (stats.categories[cat] || 0) + 1;
     });
 

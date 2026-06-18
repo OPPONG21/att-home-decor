@@ -4,7 +4,7 @@ const requireAdmin = require('../middleware/requireAdmin');
 const { supabase, supabaseAdmin } = require('../supabase');
 
 // Normalize and validate category values before DB insert/update
-const ALLOWED_CATEGORIES = ['bedspread', 'curtain', 'pillows', 'blankets'];
+const ALLOWED_CATEGORIES = ['bedspread', 'curtain', 'pillows', 'blankets', 'others'];
 function normalizeCategory(input) {
   if (!input) return '';
   const v = String(input).trim().toLowerCase();
@@ -18,6 +18,11 @@ function normalizeCategory(input) {
     'curtain': 'curtain',
     'curtains': 'curtain'
   };
+  // Map some miscellaneous product types into 'other'
+  if (v === 'towel' || v === 'towels' || v === 'other' || v === 'others') {
+    return 'others';
+  }
+
   return map[v] || v;
 }
 
